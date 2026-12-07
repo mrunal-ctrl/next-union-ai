@@ -36,11 +36,7 @@ function formatTimestamp(value?: string) {
   if (hours < 24) return `${hours} hr ago`;
   if (days < 7) return `${days} d ago`;
 
-  return date.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
+  return `${String(date.getDate()).padStart(2, "0")}-${String(date.getMonth() + 1).padStart(2, "0")}-${date.getFullYear()}`;
 }
 
 export function NotificationCard({

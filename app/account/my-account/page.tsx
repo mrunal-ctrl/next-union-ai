@@ -379,7 +379,7 @@ export default function MyAccountPage() {
                     name="dob"
                     label="Date of birth"
                     control={personalForm.control}
-                    format="YYYY-MM-DD"
+                    format="DD-MM-YYYY"
                     // minDate={minDob}
                     // maxDate={maxDob}
                     defaultDate={minDob}

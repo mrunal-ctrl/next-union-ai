@@ -164,7 +164,7 @@ export function TaskModal({
             minDate={new Date()}
             labelClassName="auth-field-label"
             inputClassName="auth-input"
-            format="YYYY-MM-DD"
+            format="DD-MM-YYYY"
           />
 
           <div className="flex gap-3 pt-2">
@@ -300,7 +300,7 @@ export function TaskViewModal({
             readOnly
             labelClassName="auth-field-label"
             inputClassName="auth-input"
-            format="YYYY-MM-DD"
+            format="DD-MM-YYYY"
           />
 
           <div className="flex gap-3 pt-2">

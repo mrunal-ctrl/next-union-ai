@@ -34,7 +34,7 @@ interface DatePickerProps<T extends FieldValues> {
     labelClassName?: string;
     inputClassName?: string;
 
-    format?: "DD/MM/YYYY" | "MM/DD/YYYY" | "YYYY-MM-DD";
+    format?: "DD/MM/YYYY" | "DD-MM-YYYY" | "MM/DD/YYYY" | "YYYY-MM-DD";
 }
 
 const MONTHS = [
@@ -56,7 +56,7 @@ const WEEK_DAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
 function formatDate(
     date: Date,
-    format: "DD/MM/YYYY" | "MM/DD/YYYY" | "YYYY-MM-DD"
+    format: "DD/MM/YYYY" | "DD-MM-YYYY" | "MM/DD/YYYY" | "YYYY-MM-DD"
 ) {
     const day = String(date.getDate()).padStart(2, "0");
     const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -70,7 +70,7 @@ function formatDate(
         return `${year}-${month}-${day}`;
     }
 
-    return `${day}/${month}/${year}`;
+    return format === "DD-MM-YYYY" ? `${day}-${month}-${year}` : `${day}/${month}/${year}`;
 }
 
 function parseDate(value: unknown): Date | null {
@@ -144,7 +144,7 @@ export default function DatePicker<T extends FieldValues>({
     className = "",
     labelClassName = "",
     inputClassName = "",
-    format = "DD/MM/YYYY",
+    format = "DD-MM-YYYY",
 }: DatePickerProps<T>) {
     const [open, setOpen] = useState(false);
 
@@ -216,7 +216,7 @@ interface DatePickerCalendarProps {
     maxDate?: Date;
     defaultDate?: Date;
 
-    format: "DD/MM/YYYY" | "MM/DD/YYYY" | "YYYY-MM-DD";
+    format: "DD/MM/YYYY" | "DD-MM-YYYY" | "MM/DD/YYYY" | "YYYY-MM-DD";
 
     error: boolean;
     inputClassName: string;

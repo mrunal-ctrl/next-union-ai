@@ -188,7 +188,7 @@ function CreateUnionContent() {
                     required
                     labelClassName="auth-field-label"
                     inputClassName="auth-input"
-                    format="YYYY-MM-DD"
+                    format="DD-MM-YYYY"
                     maxDate={new Date()}
                     minDate={minStartDate}
                   />

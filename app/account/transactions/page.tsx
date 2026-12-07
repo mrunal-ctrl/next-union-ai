@@ -11,12 +11,7 @@ import { usePosterReducers } from "@/redux/getdata/usePostReducer";
 import { useAppDispatch } from "@/redux/hooks";
 import { setAccountLoading } from "@/redux/modules/account";
 import { useWebSocket } from "@/services/socket/WebSocketContext";
-
-function formatDate(value?: string) {
-  if (!value) return "—";
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" });
-}
+import { formatDate } from "@/utils/common";
 
 function formatAmount(amount: number, currency?: string) {
   const symbol = currency === "GBP" ? "£" : "$";
