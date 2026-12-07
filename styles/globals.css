@@ -74,6 +74,7 @@
   html,
   body {
     scrollbar-width: none;
+    background-color: hsl(var(--background));
   }
 
   html::-webkit-scrollbar,
@@ -373,6 +374,25 @@
 }
 
 @layer utilities {
+  @supports (height: 100dvh) {
+    @media (max-width: 767px) {
+      html:has(.fixed.inset-0),
+      body:has(.fixed.inset-0) {
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+
+      .fixed.inset-0 {
+        height: 100dvh;
+        min-height: 100dvh;
+      }
+
+      .min-h-screen {
+        min-height: 100dvh;
+      }
+    }
+  }
+
   .scrollbar-hidden {
     scrollbar-width: none;
   }

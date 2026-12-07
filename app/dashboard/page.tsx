@@ -287,6 +287,24 @@ export default function DashboardPage() {
                     {statusLabel}
                   </div>
                   <p className="mt-3 text-sm text-muted-foreground">Score shown here is out of 1000</p>
+                  <div
+                    className="mx-auto mt-3 flex max-w-lg flex-wrap items-center justify-center gap-x-4 gap-y-1.5"
+                    aria-label="Union score color ranges"
+                  >
+                    {[
+                      { range: "0–249", color: "bg-[#EF4444]" },
+                      { range: "250–499", color: "bg-[#EAB308]" },
+                      { range: "500–750", color: "bg-[#22C55E]" },
+                      { range: "751–1000", color: "bg-[#9B67F9]" },
+                    ].map((range) => (
+                      <div key={range.range} className="flex items-center gap-1.5 whitespace-nowrap">
+                        <span className={`h-2 w-2 shrink-0 rounded-full ${range.color}`} />
+                        <span className="text-xs text-muted-foreground">
+                          {range.range}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                   {isLastWeekData && (
                     <p className="mt-3 text-sm text-muted-foreground">
                       Your score is based on last week’s check-in.{" "}
