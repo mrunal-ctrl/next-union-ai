@@ -14,6 +14,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import {
   CheckinReminderDialog,
+  SubscriptionReminderDialog,
   WelcomeDialog,
 } from "@/components/dashboard/dashboard-dialogs";
 import { DashboardLayout } from "@/components/layouts/dashboard-layout";
@@ -110,6 +111,7 @@ export default function DashboardPage() {
   const { isConnected, sendMessage } = useWebSocket();
   const [showWelcome, setShowWelcome] = useState(false);
   const [showCheckinReminder, setShowCheckinReminder] = useState(false);
+  const [showSubscriptionReminder, setShowSubscriptionReminder] = useState(false);
   const [reminderDismissed, setReminderDismissed] = useState(false);
   const relationshipId = relationship?.id ?? "";
   const userId = user?.id ?? "";
@@ -216,6 +218,20 @@ export default function DashboardPage() {
     if (userSubmitted) setShowCheckinReminder(false);
   }, [userSubmitted]);
 
+  useEffect(() => {
+    const checkinWasSubmitted =
+      new URLSearchParams(window.location.search).get("checkin") === "submitted";
+
+    if (
+      checkinWasSubmitted &&
+      userSubmitted &&
+      isUser1 &&
+      !hasActiveSubscription
+    ) {
+      setShowSubscriptionReminder(true);
+    }
+  }, [hasActiveSubscription, isUser1, userSubmitted]);
+
   return (
     <DashboardLayout>
       <main className="min-h-full px-4 py-6 text-foreground sm:px-6 lg:px-10">
@@ -307,14 +323,22 @@ export default function DashboardPage() {
                   </div>
                   {isLastWeekData && (
                     <p className="mt-3 text-sm text-muted-foreground">
-                      Your score is based on last week’s check-in.{" "}
-                      <Link
-                        href={APP_URL.LINKS.WEEKLY_CHECK_IN}
-                        className="font-bold text-primary hover:underline"
-                      >
-                        Complete this week’s check-in
-                      </Link>{" "}
-                      to update your score.
+                      {userSubmitted && !partnerSubmitted
+                        ? "Your partner needs to complete their check-in to show your updated score."
+                        : userSubmitted && partnerSubmitted && !hasActiveSubscription && !isUser1
+                          ? "Your partner needs to purchase a plan to unlock your updated Union Score."
+                          : userSubmitted && partnerSubmitted && !hasActiveSubscription && isUser1
+                            ? "Purchase a plan to see your updated Union Score."
+                          : <>
+                              Your score is based on last week’s check-in.{" "}
+                              <Link
+                                href={APP_URL.LINKS.WEEKLY_CHECK_IN}
+                                className="font-bold text-primary hover:underline"
+                              >
+                                Complete this week’s check-in
+                              </Link>{" "}
+                              to update your score.
+                            </>}
                     </p>
                   )}
                 </>
@@ -505,6 +529,14 @@ export default function DashboardPage() {
           setShowCheckinReminder(false);
           setReminderDismissed(true);
           router.push(APP_URL.LINKS.WEEKLY_CHECK_IN);
+        }}
+      />
+      <SubscriptionReminderDialog
+        open={showSubscriptionReminder}
+        onOpenChange={setShowSubscriptionReminder}
+        onExplorePlans={() => {
+          setShowSubscriptionReminder(false);
+          router.push(APP_URL.LINKS.EXPLORE_PLANS);
         }}
       />
     </DashboardLayout>

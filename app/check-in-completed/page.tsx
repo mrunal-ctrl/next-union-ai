@@ -56,9 +56,9 @@ export default function CheckInCompletedPage() {
 
     dispatch(setCheckinSubmitting(false));
 
-    if (message?.status === false) {
+    if (message?.status !== true) {
       submitted.current = false;
-      toast.error(message.msg ?? "Could not submit your check-in.");
+      toast.error(message?.msg ?? message?.message ?? "Could not submit your check-in.");
       return;
     }
 

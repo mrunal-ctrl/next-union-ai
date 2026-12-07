@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ClipboardCheck, Heart } from "lucide-react";
+import { Check, ClipboardCheck, Heart, PackageCheck } from "lucide-react";
 
 import {
   Dialog,
@@ -88,6 +88,43 @@ export function CheckinReminderDialog({
           onClick={onComplete}
         >
           Complete Weekly Check-in
+        </Button>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+interface SubscriptionReminderDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onExplorePlans: () => void;
+}
+
+export function SubscriptionReminderDialog({
+  open,
+  onOpenChange,
+  onExplorePlans,
+}: SubscriptionReminderDialogProps) {
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="w-[calc(100%-2rem)] max-w-[400px] rounded-2xl border-border/70 bg-surface p-6 shadow-2xl animate-in fade-in-0 zoom-in-95 duration-300 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:duration-200 motion-reduce:animate-none sm:p-7">
+        <DialogHeader className="items-center text-center">
+          <div className="mb-2 flex h-24 w-24 items-center justify-center rounded-2xl border-4 border-primary bg-primary/5 text-primary shadow-inner animate-in zoom-in-75 duration-500 motion-reduce:animate-none">
+            <PackageCheck className="h-14 w-14" strokeWidth={1.7} />
+          </div>
+          <DialogTitle className="text-lg font-extrabold text-foreground sm:text-xl">
+            Unlock Your Score
+          </DialogTitle>
+          <DialogDescription className="mt-1 max-w-[310px] text-center text-sm leading-5 text-muted-foreground">
+            Purchase a plan to unlock this week&apos;s updated Union Score and access personalized relationship insights.
+          </DialogDescription>
+        </DialogHeader>
+        <Button
+          type="button"
+          className="mt-4 h-11 w-full rounded-full font-semibold shadow-md shadow-primary/20 animate-in fade-in-0 slide-in-from-bottom-2 delay-150 duration-300 motion-reduce:animate-none"
+          onClick={onExplorePlans}
+        >
+          Explore Packages
         </Button>
       </DialogContent>
     </Dialog>
